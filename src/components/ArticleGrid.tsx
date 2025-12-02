@@ -17,14 +17,14 @@ export function ArticleGrid({ articles }: ArticleGridProps) {
     <LayoutGroup>
       <motion.div
         layout
-        className="grid grid-cols-3 gap-6"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
       >
         <AnimatePresence mode="popLayout">
           {articles.map((article) => (
             <motion.div
               key={article.id}
               layout
-              transition={{ duration: 0.5, ease: 'easeInOut' }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
               className={expandedId === article.id ? 'col-span-full' : ''}
             >
               {expandedId === article.id && expandedArticle ? (

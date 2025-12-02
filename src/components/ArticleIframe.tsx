@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { LoadingSkeleton } from './LoadingSkeleton'
 import type { IframeMessage } from '../types/article'
+import { Button } from '@/components/ui/button'
 
 interface ArticleIframeProps {
   url: string
@@ -68,17 +69,18 @@ export function ArticleIframe({ url, title }: ArticleIframeProps) {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center p-8 min-h-[300px]">
-        <p className="text-red-600 mb-4">{error}</p>
-        <button
+      <div className="flex flex-col items-center justify-center p-8 min-h-[300px] bg-background">
+        <p className="text-destructive mb-4 font-serif">{error}</p>
+        <Button
+          variant="outline"
           onClick={() => {
             setError(null)
             setIsReady(false)
           }}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          className="uppercase tracking-wider text-xs font-semibold"
         >
           Retry
-        </button>
+        </Button>
       </div>
     )
   }

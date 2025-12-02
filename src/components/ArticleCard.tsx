@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import type { Variants } from 'framer-motion'
 import type { Article } from '../types/article'
 
 interface ArticleCardProps {
@@ -6,23 +7,19 @@ interface ArticleCardProps {
   onExpand: () => void
 }
 
-const cardVariants = {
-  rest: {
-    scale: 1,
-    boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
-  },
-  hover: {
-    scale: 1.03,
-    boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
-    transition: { duration: 0.2, ease: 'easeOut' },
+const cardVariants: Variants = {
+  rest: { y: 0 },
+  hover: { 
+    y: -4,
+    transition: { duration: 0.2, ease: "easeOut" }
   },
 }
 
-const thumbnailVariants = {
+const imageVariants: Variants = {
   rest: { scale: 1 },
   hover: {
-    scale: 1.1,
-    transition: { duration: 0.3, ease: [0.4, 0.0, 0.2, 1] },
+    scale: 1.02,
+    transition: { duration: 0.4, ease: [0.25, 1, 0.5, 1] },
   },
 }
 
@@ -35,7 +32,7 @@ export function ArticleCard({ article, onExpand }: ArticleCardProps) {
       whileHover="hover"
       animate="rest"
       onClick={onExpand}
-      className="bg-white rounded-xl overflow-hidden cursor-pointer"
+      className="group cursor-pointer flex flex-col gap-4"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -44,24 +41,28 @@ export function ArticleCard({ article, onExpand }: ArticleCardProps) {
           onExpand()
         }
       }}
-      aria-label={`Expand article: ${article.title}`}
     >
-      {/* Thumbnail with zoom effect */}
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-[3/2] overflow-hidden rounded-xl bg-zinc-100 relative">
         <motion.img
-          variants={thumbnailVariants}
+          variants={imageVariants}
           src={article.thumbnail}
           alt=""
           className="w-full h-full object-cover"
         />
       </div>
 
-      {/* Content */}
-      <div className="p-4">
-        <h3 className="text-sm font-medium text-gray-900 line-clamp-2">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2 text-xs font-medium text-zinc-500">
+           <span>Technology</span>
+           <span className="w-0.5 h-0.5 rounded-full bg-zinc-300" />
+           <span>Dec 02, 2025</span>
+        </div>
+        
+        <h3 className="text-xl font-bold tracking-tight text-zinc-900 group-hover:underline decoration-zinc-300 underline-offset-4 decoration-2">
           {article.title}
         </h3>
-        <p className="mt-1 text-xs text-gray-500 line-clamp-2">
+        
+        <p className="text-zinc-500 leading-relaxed text-sm line-clamp-2">
           {article.description}
         </p>
       </div>
