@@ -58,10 +58,10 @@ export function ArticleCard({ article, onExpand }: ArticleCardProps) {
 
       {/* Content */}
       <div className="p-4">
-        <h2 className="text-lg font-semibold text-gray-900 line-clamp-2">
+        <h3 className="text-sm font-medium text-gray-900 line-clamp-2">
           {article.title}
-        </h2>
-        <p className="mt-2 text-sm text-gray-600 line-clamp-2">
+        </h3>
+        <p className="mt-1 text-xs text-gray-500 line-clamp-2">
           {article.description}
         </p>
       </div>
